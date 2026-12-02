@@ -1,14 +1,15 @@
 /*
     Name: Benjii Costa
-    Date: November 12, 2026
-    Description: Shared JavaScript for TechTrade. Functions handle shared page
-    setup, device searches, recommendation decisions, device-age calculations,
-    and dynamically generated recommendation lists.
+    Date: December 2, 2026
+    Description: Shared JavaScript for TechTrade. Uses Device constructor
+    objects and shared recommendation objects to organize sample device data
+    and display recommendations without changing the site's visual layout.
 
-    AI-assisted suggestion: AI helped refactor the existing script into
-    reusable functions, including parameterized list generation, recommendation
-    selection, and device-age calculation. Existing TechTrade content and
-    behavior were retained. See documentation/costa_ai_documentation.md.
+    AI-assisted suggestion: AI helped reorganize the existing device and
+    recommendation data into constructor-created objects, add object methods,
+    and connect object properties to the existing DOM display. Existing
+    recommendation text and page appearance were retained. See
+    documentation/costa_ai_documentation.md.
 */
 
 
@@ -153,73 +154,152 @@ function renderList(listElementId, items) {
 }
 
 
+// ------------------------------------------------------------
+// Device and recommendation objects
+// ------------------------------------------------------------
+
 /*
-    getRecommendationAction(device, condition, defaultAction)
-    Purpose: Applies TechTrade's existing decision-tree rules to a device.
-    Parameters:
-        device - Selected device name.
-        condition - User-reported physical condition.
-        defaultAction - Device-specific recommendation from the sample data.
-    Returns: The recommendation action as a string.
+    Device(name, msrp, release, support, repair, action, reason)
+    Purpose: Creates a reusable object for each sample device on TechTrade.
+    Properties store device information and its default recommendation.
+    Methods return the recommendation action and suggested next steps.
 */
-function getRecommendationAction(device, condition, defaultAction) {
-    var isWarrantyCase =
-        device === "Google Pixel 11" && condition === "Defective";
+function Device(name, msrp, release, support, repair, action, reason) {
+    this.name = name;
+    this.msrp = msrp;
+    this.release = release;
+    this.support = support;
+    this.repair = repair;
 
-    var isRepairCandidate =
-        device === "Samsung Galaxy Book6 Pro" && condition === "Broken";
+    // Object literal notation groups the recommendation information together.
+    this.recommendation = {
+        action: action,
+        reason: reason
+    };
 
-    var isUpgradeCandidate =
-        device === "Samsung Galaxy S9" ||
-        (device === "iPhone 15" && condition === "Poor");
+    // Returns the recommendation action based on the selected condition.
+    this.getRecommendationAction = function(condition) {
+        if (this.name === "Google Pixel 11" && condition === "Defective") {
+            return "Trade-in";
+        } else if (this.name === "Samsung Galaxy Book6 Pro" &&
+                   condition === "Broken") {
+            return "Repair";
+        } else if (this.name === "Samsung Galaxy S9" ||
+                   (this.name === "iPhone 15" && condition === "Poor")) {
+            return "Upgrade";
+        }
 
-    if (isWarrantyCase) {
-        return "Trade-in";
-    } else if (isRepairCandidate) {
-        return "Repair";
-    } else if (isUpgradeCandidate) {
-        return "Upgrade";
-    }
+        return this.recommendation.action;
+    };
 
-    // Keep the original device-specific action for all other sample cases.
-    return defaultAction;
+    // Returns the next-step list associated with a recommendation action.
+    this.getRecommendationSteps = function(action) {
+        return recommendationGuidance.nextSteps[action] ||
+            recommendationGuidance.nextSteps.Sell;
+    };
 }
 
 
-/*
-    getRecommendationSteps(action)
-    Purpose: Selects next-step guidance based on the recommendation action.
-    Parameters:
-        action - Recommendation action (Trade-in, Repair, Upgrade, or Sell).
-    Returns: An array of suggested next-step strings.
-*/
-function getRecommendationSteps(action) {
-    if (action === "Trade-in") {
-        return [
+// Object literal notation: shared recommendation guidance for all devices.
+var recommendationGuidance = {
+    considerations: [
+        "Compare the estimated repair cost with the cost of replacing the device.",
+        "Check the device's remaining software-support period.",
+        "Review warranty coverage and trade-in eligibility before spending money."
+    ],
+
+    nextSteps: {
+        "Trade-in": [
             "Confirm whether the defect is covered by the manufacturer's warranty.",
             "Back up personal data before sending the device for service.",
             "Contact the seller or manufacturer to request warranty assistance."
-        ];
-    } else if (action === "Repair") {
-        return [
+        ],
+        "Repair": [
             "Request a diagnosis to confirm the cause of the problem.",
             "Compare the repair estimate with the device's replacement cost.",
             "Back up important data before handing over the device."
-        ];
-    } else if (action === "Upgrade") {
-        return [
+        ],
+        "Upgrade": [
             "Compare current devices that meet your needs and budget.",
             "Check available trade-in offers for your current device.",
             "Back up and transfer your data before upgrading."
-        ];
+        ],
+        "Sell": [
+            "Review the device's current resale value.",
+            "Compare selling privately with available trade-in offers.",
+            "Remove personal data before transferring ownership."
+        ]
     }
+};
 
-    return [
-        "Review the device's current resale value.",
-        "Compare selling privately with available trade-in offers.",
-        "Remove personal data before transferring ownership."
-    ];
-}
+
+// Constructor notation: create separate Device instances with their own values.
+var deviceCatalog = {
+    "iPhone 15": new Device(
+        "iPhone 15",
+        "$799 starting MSRP",
+        "September 2023",
+        "Estimated September 2028 using the requested 5-year Apple assumption; verify current support status",
+        "About $200-$400 for a major out-of-warranty repair (illustrative estimate)",
+        "Upgrade",
+        "The device is in poor condition and is approaching the assumed support-life threshold. TechTrade recommends trading it in toward a newer phone rather than spending heavily on repairs."
+    ),
+
+    "Samsung Galaxy Watch 7": new Device(
+        "Samsung Galaxy Watch 7",
+        "$299.99 starting MSRP",
+        "July 2024",
+        "Estimated July 2031 using the requested 7-year Samsung assumption",
+        "About $100-$180 for a common screen or component repair (illustrative estimate)",
+        "Upgrade",
+        "The watch is used and has been owned for over a year. A trade-in toward a newer wearable may be more worthwhile than investing in repairs as the device ages."
+    ),
+
+    "MacBook Pro 2021": new Device(
+        "MacBook Pro 2021",
+        "$1,999 starting MSRP for 14-inch; $2,499 for 16-inch",
+        "October 2021",
+        "Estimated October 2026 using the requested 5-year Apple assumption; actual support varies by model",
+        "About $250-$700 for a major out-of-warranty repair (illustrative estimate)",
+        "Sell",
+        "The MacBook is in excellent condition and remains useful. Selling it while it is still in good shape could help fund a newer MacBook instead of waiting until its resale value declines."
+    ),
+
+    "Samsung Galaxy S9": new Device(
+        "Samsung Galaxy S9",
+        "$719.99 starting MSRP",
+        "March 2018",
+        "Software support ended in 2022; Samsung's stated support duration varied by product generation",
+        "About $150-$300 for a screen or battery-related repair (illustrative estimate)",
+        "Upgrade",
+        "The Galaxy S9 is beyond its software-support period and is several generations old. Upgrading to a current phone is the safer long-term choice than spending more on this device."
+    ),
+
+    "Google Pixel 11": new Device(
+        "Google Pixel 11",
+        "$899 starting MSRP",
+        "August 2026",
+        "Google advertises 7 years of updates for the Pixel 11 family; warranty coverage depends on purchase and defect details",
+        "Warranty replacement assumed at $0 if the defect is covered; otherwise a repair estimate is required",
+        "Trade-in",
+        "This sample device is marked defective and was purchased recently. The recommendation is to contact the seller or Google for warranty service or replacement, assuming the defect is covered and the warranty terms apply."
+    ),
+
+    "Samsung Galaxy Book6 Pro": new Device(
+        "Samsung Galaxy Book6 Pro",
+        "$1,599.99 starting MSRP",
+        "March 2026 US availability",
+        "Estimated March 2033 using the requested 7-year Samsung assumption; PC support lifecycle can vary",
+        "About $50-$150 for a trackpad repair if it is a simple part/cable issue (illustrative estimate)",
+        "Repair",
+        "The laptop is relatively new and the reported trackpad issue may be a limited repair. Repairing it is likely more economical than replacing the whole computer, especially if the fault is isolated."
+    )
+};
+
+
+// Dot notation and bracket notation examples:
+// deviceCatalog is an object; each named property contains a Device instance.
+// Example: deviceCatalog["iPhone 15"].name and .recommendation.action.
 
 
 // ------------------------------------------------------------
@@ -302,75 +382,21 @@ function displayRecommendation() {
     var purchaseDate = searchParameters.get("purchase_date") || "2024-10-11";
     var condition = searchParameters.get("condition") || "Poor";
 
-    // Existing sample device information and recommendation descriptions.
-    var deviceData = {
-        "iPhone 15": {
-            action: "Upgrade",
-            msrp: "$799 starting MSRP",
-            release: "September 2023",
-            support: "Estimated September 2028 using the requested 5-year Apple assumption; verify current support status",
-            repair: "About $200-$400 for a major out-of-warranty repair (illustrative estimate)",
-            reason: "The device is in poor condition and is approaching the assumed support-life threshold. TechTrade recommends trading it in toward a newer phone rather than spending heavily on repairs."
-        },
-        "Samsung Galaxy Watch 7": {
-            action: "Upgrade",
-            msrp: "$299.99 starting MSRP",
-            release: "July 2024",
-            support: "Estimated July 2031 using the requested 7-year Samsung assumption",
-            repair: "About $100-$180 for a common screen or component repair (illustrative estimate)",
-            reason: "The watch is used and has been owned for over a year. A trade-in toward a newer wearable may be more worthwhile than investing in repairs as the device ages."
-        },
-        "MacBook Pro 2021": {
-            action: "Sell",
-            msrp: "$1,999 starting MSRP for 14-inch; $2,499 for 16-inch",
-            release: "October 2021",
-            support: "Estimated October 2026 using the requested 5-year Apple assumption; actual support varies by model",
-            repair: "About $250-$700 for a major out-of-warranty repair (illustrative estimate)",
-            reason: "The MacBook is in excellent condition and remains useful. Selling it while it is still in good shape could help fund a newer MacBook instead of waiting until its resale value declines."
-        },
-        "Samsung Galaxy S9": {
-            action: "Upgrade",
-            msrp: "$719.99 starting MSRP",
-            release: "March 2018",
-            support: "Software support ended in 2022; Samsung's stated support duration varied by product generation",
-            repair: "About $150-$300 for a screen or battery-related repair (illustrative estimate)",
-            reason: "The Galaxy S9 is beyond its software-support period and is several generations old. Upgrading to a current phone is the safer long-term choice than spending more on this device."
-        },
-        "Google Pixel 11": {
-            action: "Trade-in",
-            msrp: "$899 starting MSRP",
-            release: "August 2026",
-            support: "Google advertises 7 years of updates for the Pixel 11 family; warranty coverage depends on purchase and defect details",
-            repair: "Warranty replacement assumed at $0 if the defect is covered; otherwise a repair estimate is required",
-            reason: "This sample device is marked defective and was purchased recently. The recommendation is to contact the seller or Google for warranty service or replacement, assuming the defect is covered and the warranty terms apply."
-        },
-        "Samsung Galaxy Book6 Pro": {
-            action: "Repair",
-            msrp: "$1,599.99 starting MSRP",
-            release: "March 2026 US availability",
-            support: "Estimated March 2033 using the requested 7-year Samsung assumption; PC support lifecycle can vary",
-            repair: "About $50-$150 for a trackpad repair if it is a simple part/cable issue (illustrative estimate)",
-            reason: "The laptop is relatively new and the reported trackpad issue may be a limited repair. Repairing it is likely more economical than replacing the whole computer, especially if the fault is isolated."
-        }
-    };
+    // Retrieve the selected Device object from the catalog using bracket notation.
+    var selectedDevice = deviceCatalog[device];
 
     // Use the iPhone 15 sample if an unsupported device is passed in the URL.
-    var selectedData = deviceData[device];
-
-    if (!selectedData) {
+    if (!selectedDevice) {
         device = "iPhone 15";
-        selectedData = deviceData[device];
+        selectedDevice = deviceCatalog[device];
     }
 
-    // Apply the reusable decision-tree function.
-    var recommendationAction = getRecommendationAction(
-        device,
-        condition,
-        selectedData.action
-    );
+    // Call the object's method to determine the recommendation action.
+    var recommendationAction =
+        selectedDevice.getRecommendationAction(condition);
 
     // Display the selected device and recommendation details.
-    document.getElementById("recommendation-device").textContent = device;
+    document.getElementById("recommendation-device").textContent = selectedDevice.name;
     document.getElementById("recommendation-action").textContent =
         recommendationAction;
     document.getElementById("result-condition").textContent = condition;
@@ -378,23 +404,18 @@ function displayRecommendation() {
     document.getElementById("result-age").textContent =
         calculateDeviceAge(purchaseDate, new Date());
 
-    document.getElementById("result-msrp").textContent = selectedData.msrp;
-    document.getElementById("result-release").textContent = selectedData.release;
-    document.getElementById("result-support").textContent = selectedData.support;
-    document.getElementById("result-repair").textContent = selectedData.repair;
+    document.getElementById("result-msrp").textContent = selectedDevice.msrp;
+    document.getElementById("result-release").textContent = selectedDevice.release;
+    document.getElementById("result-support").textContent = selectedDevice.support;
+    document.getElementById("result-repair").textContent = selectedDevice.repair;
     document.getElementById("recommendation-reason").textContent =
-        selectedData.reason;
+        selectedDevice.recommendation.reason;
 
-    // Reuse one function to generate both recommendation lists.
-    var recommendationConsiderations = [
-        "Compare the estimated repair cost with the cost of replacing the device.",
-        "Check the device's remaining software-support period.",
-        "Review warranty coverage and trade-in eligibility before spending money."
-    ];
-
-    renderList("recommendation-considerations", recommendationConsiderations);
+    // Read the shared recommendation object and call the Device method.
+    renderList("recommendation-considerations",
+        recommendationGuidance.considerations);
     renderList("recommendation-next-steps",
-        getRecommendationSteps(recommendationAction));
+        selectedDevice.getRecommendationSteps(recommendationAction));
 
     // Keep the original introductory message and emphasized site name.
     var recommendationIntro = document.getElementById("recommendation-intro");
@@ -431,14 +452,10 @@ function initializeTextSearch() {
         event.preventDefault();
 
         var device = document.getElementById("device").value.trim().toLowerCase();
-        var sampleDevices = [
-            "iphone 15",
-            "samsung galaxy watch 7",
-            "macbook pro 2021",
-            "samsung galaxy s9",
-            "google pixel 11",
-            "samsung galaxy book6 pro"
-        ];
+        // Build the accepted search names from the Device object catalog.
+        var sampleDevices = Object.keys(deviceCatalog).map(function(deviceName) {
+            return deviceName.toLowerCase();
+        });
 
         if (sampleDevices.indexOf(device) === -1) {
             document.getElementById("search-error").textContent =

@@ -1,0 +1,26 @@
+Prior to my implementation of device and recomendation objects w/ DOM handling, my JavaScript logic
+hadling the device entry and recomendations was hard-coded as standard variables, where a form would
+provide values to run an if-statement and that would select the respective recommendation message.
+Although this logic itself has not changed much, now devices are objects, so the user's form entry
+initializes a new device whose attributes are analyzed by a simple getRecommendation() method. This
+reduces duplicate code, increases readability, and provides code modularity.
+
+Device() constructor with these properties:
+- name
+- msrp
+- release
+- support
+- repair
+- recommendation
+Each device also has two methods:
+- getRecommendationAction(condition) – determines the appropriate recommendation.
+- getRecommendationSteps(action) – returns the appropriate next-step guidance.
+
+recommendationGuidance object containing:
+- considerations
+- nextSteps
+  - Trade-in
+  - Repair
+  - Upgrade
+  - Sell
+This eliminates unnecessary repetition, as seen in the previous JavaScript implementation.

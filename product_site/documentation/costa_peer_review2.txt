@@ -25,7 +25,7 @@
 
 5. What feedback did peers give about your site's code-driven features or interactivity?
 
-   Peers did not provide specific feedback about the site's code-driven features or interactive functionality. The presentation moved too quickly for some reviewers to spend time exploring the actual product site. As a result, I cannot draw a reliable conclusion about how they experienced its interactive features.
+   Peers did not provide specific feedback about the site's code-driven features or interactive functionality. The presentation moved too slowly for reviewers to spend time exploring the actual product site. As a result, I cannot draw a reliable conclusion about how they experienced its interactive features.
 
 6. Did they identify any issues with responsiveness, layout or broken behavior?
 

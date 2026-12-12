@@ -85,30 +85,29 @@
                 <p id = "guided-error" class = "error_message" aria-live = "polite"></p>
             </section>
 
-            <p class = "small_note">Sample devices: iPhone 15 (Poor), Samsung Galaxy Watch 7 (Used), MacBook Pro 2021 (Excellent), Samsung Galaxy S9 (Used), Google Pixel 11 (Defective), Samsung Galaxy Book6 Pro (Broken)</p>
-            
-            <!-- 
-                AI was used to create this flex window of images,
-                used <section> to enhance readability. 
-                Copied from my work done in assignment 4.
-            -->
-            <section id = "device-images">
-                <div style = "display: flex; justify-content: center; gap: 20px;">
-                    <div class = "image-container">
-                        <a href = "https://www.apple.com/shop/trade-in">
-                            <img src = "images/iphone17_promax.png" alt = "Example smartphone for TechTrade" width = "200" height = "200">
-                            <figcaption><strong>Trade-in Apple</strong></figcaption>
-                        </a>
-                    </div>
-                    
-                    <div class = "image-container">
-                        <a href = "https://www.samsung.com/us/trade-in/">
-                            <img src = "images/s26_ultra.webp" alt = "Example laptop for TechTrade" width = "200" height = "200">
-                            <figcaption><strong>Trade-in Samsung</strong></figcaption>
-                        </a>
+                        <p class = "small_note">Sample devices: iPhone 15 (Poor), Samsung Galaxy Watch 7 (Used), MacBook Pro 2021 (Excellent), Samsung Galaxy S9 (Used), Google Pixel 11 (Defective), Samsung Galaxy Book6 Pro (Broken)</p>
+
+            <!-- Expandable sample-device area keeps larger previews contained in one card. -->
+            <details id = "sample-devices-card" open>
+                <summary>Sample Devices — Select to Expand or Collapse</summary>
+                <div class = "sample-devices-window">
+                    <div class = "sample-device-grid">
+                        <div class = "sample-device">
+                            <img src = "images/iphone17_promax.png" alt = "Example Apple smartphone">
+                            <p><strong>Apple Trade-In</strong></p>
+                            <p>Explore Apple's trade-in program.</p>
+                            <a href = "https://www.apple.com/shop/trade-in">Visit Apple Trade-In</a>
+                        </div>
+
+                        <div class = "sample-device">
+                            <img src = "images/s26_ultra.webp" alt = "Example Samsung smartphone">
+                            <p><strong>Samsung Trade-In</strong></p>
+                            <p>Explore Samsung's trade-in program.</p>
+                            <a href = "https://www.samsung.com/us/trade-in/">Visit Samsung Trade-In</a>
+                        </div>
                     </div>
                 </div>
-            </section>
+            </details>
         </main>
     </div>
 

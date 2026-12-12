@@ -416,7 +416,7 @@ img, iframe, table {
     font-size: 0.95rem;
 }
 
-/* Expandable card keeps all sample device previews within the page flow. */
+/* Expandable Sample Devices card with a contained, scrollable test-case window. */
 #sample-devices-card {
     max-width: 1000px;
     margin: 24px auto;
@@ -435,6 +435,10 @@ img, iframe, table {
     padding: 8px;
 }
 
+#sample-devices-card > details > p {
+    margin: 10px auto;
+}
+
 #sample-devices-card .sample-devices-window {
     width: 100%;
     max-height: 520px;
@@ -448,30 +452,54 @@ img, iframe, table {
 
 #sample-devices-card .sample-device-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
 }
 
 #sample-devices-card .sample-device {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
     min-width: 0;
-    padding: 12px;
+    min-height: 145px;
+    padding: 16px;
     border: 1px solid #b4cdb0;
     border-radius: 10px;
     background-color: #ffffff;
+    color: #183d18;
+    text-align: left;
+    text-decoration: none;
 }
 
-#sample-devices-card .sample-device img {
-    display: block;
-    width: 100%;
-    max-width: 220px;
-    height: 190px;
-    object-fit: contain;
-    margin: 0 auto 10px;
+#sample-devices-card .sample-device strong {
+    font-size: 1.15rem;
 }
 
-#sample-devices-card .sample-device p {
-    margin: 6px 0;
+#sample-devices-card .sample-device span {
     font-size: 1rem;
+}
+
+#sample-devices-card .sample-device span:last-child {
+    margin-top: auto;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+#sample-devices-card .sample-device:hover {
+    background-color: #edf5e9;
+    color: #183d18;
+    border-color: #2f4f2f;
+}
+
+#sample-devices-card .sample-device:focus-visible {
+    outline: 3px solid #183d18;
+    outline-offset: 3px;
+}
+
+/* Preserve the animated homepage tagline's intended visual hierarchy. */
+.main-content .animated-tagline {
+    font-size: 24px;
 }
 
 @media screen and (max-width: 600px) {
@@ -484,8 +512,11 @@ img, iframe, table {
         padding: 8px;
     }
 
-    #sample-devices-card .sample-device img {
-        height: 160px;
+    #sample-devices-card .sample-device-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #sample-devices-card .sample-device {
+        min-height: 130px;
     }
 }
-

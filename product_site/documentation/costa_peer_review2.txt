@@ -1,0 +1,57 @@
+## Content & Audience
+
+1. Did peers understand the purpose of your product and what problem it solves?
+
+   Yes. The feedback suggests that peers understood the purpose of DinoTech and its intended audience. One reviewer specifically noted that the site has a clear purpose for its target audience. The product overview was rated Excellent by all five reviewers, which suggests that the presentation communicated the concept effectively.
+
+2. Did they clearly understand who the site is for?
+
+   Yes. Four reviewers rated the target audience Excellent, while one rated it Good. The written feedback also specifically mentioned that the site has a clear purpose for its target audience. This suggests that the intended audience was generally easy to identify.
+
+## Design
+
+3. What feedback did peers give about your planning and design elements?
+
+   The design received mostly positive feedback. Reviewers mentioned that the logo was a strength and described the design as organized, simple, and easy to use. One reviewer specifically praised the presentation's design, while another said the website was well organized and had a nice design. Design ratings were four Good and one Excellent.
+
+4. Did they find your structure, navigation and visual layout effective?
+
+   The comments suggest that the overall structure and visual layout were effective. Reviewers described the site as organized and easy to use, and one specifically praised its simple format. However, because some reviewers did not get enough time to explore the product website itself, their feedback does not establish that every navigation path or page layout was tested.
+
+## Development
+
+5. What feedback did peers give about your site's code-driven features or interactivity?
+
+   Peers did not provide specific feedback about the site's code-driven features or interactive functionality. The presentation moved too slowly for reviewers to spend time exploring the actual product site. As a result, I cannot draw a reliable conclusion about how they experienced its interactive features.
+
+6. Did they identify any issues with responsiveness, layout or broken behavior?
+
+   No specific responsiveness, layout, or broken-functionality issues were identified in the feedback. However, this should not be interpreted as confirmation that there are no issues, since reviewers had limited time to test the website directly.
+
+7. What accessibility feedback did you receive?
+
+   Peers did not provide specific accessibility feedback. On my own review, I identified an opportunity to improve readability by adjusting text sizing and presentation on pages that use black text against a green background. I plan to address this through CSS.
+
+## Overall Site
+
+8. How did visitors rate the overall appearance and usability of your site?
+
+   Overall feedback was positive. Four reviewers rated the overall site Good, while one rated it Adequate. Written comments described the design as nice, organized, simple, and easy to use. The feedback suggests that the site's overall presentation made a positive impression, although the limited time available for direct website exploration means that the usability ratings may not reflect a thorough test of the product itself.
+
+9. What did peers identify as the strongest part of your website, and why do you think that aspect stood out?
+
+   The most frequently praised strengths were the design, organization, and logo. I believe these aspects stood out because they communicate DinoTech's identity and make the experience feel approachable. A simple, organized presentation helps visitors understand the site's purpose without having to work through unnecessary visual complexity.
+
+10. What improvements did they recommend?
+
+   The most direct recommendation was to speed up the presentation so that more time would be available to demonstrate the website. One reviewer also suggested continuing to develop the site to cover more topics beyond specific hardware issues. Other reviewers either had no suggestions or indicated that they did not have enough time to explore the website and identify improvements. I recognize that the presentation's pace limited the opportunity for meaningful product-site feedback, so I am also using my own review to identify improvements that were not captured during the peer review.
+
+## Action Plan
+
+1. What two improvements will you make based on their feedback, and how will you implement them?
+
+   First, I will improve the TechTrade demonstration area by enlarging the sample devices available for visitors to test. I plan to place the demo devices inside an expandable window contained within a "Sample Devices" card built with a div element. This will give visitors more room to interact with the examples while keeping the section organized and contained within the page layout. It should also make the demonstration easier to explore without overwhelming the rest of the page.
+
+   Second, I will improve readability across the homepages and recommendation pages by adjusting text sizing through CSS. In particular, I want to make black text against the green background easier to read by refining font sizes and the overall text presentation. I will review the affected pages and apply consistent CSS adjustments so that headings, body text, and recommendations are easier to distinguish and read.
+
+   These changes address areas I identified during my own review, while the peer feedback also gives me a reason to make future presentations more efficient and leave enough time for visitors to interact with the actual product. I would also like to continue expanding the site's educational content beyond specific hardware issues as the project develops.

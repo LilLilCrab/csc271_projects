@@ -385,3 +385,138 @@ img, iframe, table {
         width: 100%;
     }
 }
+
+/* Peer-review refinements: readable type and contained sample-device previews. */
+.main-content {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.main-content h2 {
+    font-size: 1.65rem;
+    line-height: 1.25;
+}
+
+.main-content h3 {
+    font-size: 1.3rem;
+    line-height: 1.35;
+}
+
+.main-content p,
+.main-content li,
+.main-content label,
+.main-content th,
+.main-content td {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+/* Keep compact explanatory notes readable without competing with body text. */
+.main-content .small_note {
+    font-size: 0.95rem;
+}
+
+/* Expandable Sample Devices card with a contained, scrollable test-case window. */
+#sample-devices-card {
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 18px;
+    border: 1px solid #2f4f2f;
+    border-radius: 18px;
+    background-color: #dcebd8;
+    color: #222;
+    text-align: center;
+}
+
+#sample-devices-card summary {
+    cursor: pointer;
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 8px;
+}
+
+#sample-devices-card > details > p {
+    margin: 10px auto;
+}
+
+#sample-devices-card .sample-devices-window {
+    width: 100%;
+    max-height: 520px;
+    overflow: auto;
+    margin-top: 14px;
+    padding: 12px;
+    border: 1px solid #87b581;
+    border-radius: 12px;
+    background-color: #f7fbf5;
+}
+
+#sample-devices-card .sample-device-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+#sample-devices-card .sample-device {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+    min-height: 145px;
+    padding: 16px;
+    border: 1px solid #b4cdb0;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #183d18;
+    text-align: left;
+    text-decoration: none;
+}
+
+#sample-devices-card .sample-device strong {
+    font-size: 1.15rem;
+}
+
+#sample-devices-card .sample-device span {
+    font-size: 1rem;
+}
+
+#sample-devices-card .sample-device span:last-child {
+    margin-top: auto;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+#sample-devices-card .sample-device:hover {
+    background-color: #edf5e9;
+    color: #183d18;
+    border-color: #2f4f2f;
+}
+
+#sample-devices-card .sample-device:focus-visible {
+    outline: 3px solid #183d18;
+    outline-offset: 3px;
+}
+
+/* Preserve the animated homepage tagline's intended visual hierarchy. */
+.main-content .animated-tagline {
+    font-size: 24px;
+}
+
+@media screen and (max-width: 600px) {
+    #sample-devices-card {
+        padding: 12px;
+    }
+
+    #sample-devices-card .sample-devices-window {
+        max-height: 420px;
+        padding: 8px;
+    }
+
+    #sample-devices-card .sample-device-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #sample-devices-card .sample-device {
+        min-height: 130px;
+    }
+}

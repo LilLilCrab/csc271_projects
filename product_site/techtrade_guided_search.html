@@ -85,29 +85,52 @@
                 <p id = "guided-error" class = "error_message" aria-live = "polite"></p>
             </section>
 
-                        <p class = "small_note">Sample devices: iPhone 15 (Poor), Samsung Galaxy Watch 7 (Used), MacBook Pro 2021 (Excellent), Samsung Galaxy S9 (Used), Google Pixel 11 (Defective), Samsung Galaxy Book6 Pro (Broken)</p>
-
-            <!-- Expandable sample-device area keeps larger previews contained in one card. -->
-            <details id = "sample-devices-card" open>
-                <summary>Sample Devices — Select to Expand or Collapse</summary>
-                <div class = "sample-devices-window">
-                    <div class = "sample-device-grid">
-                        <div class = "sample-device">
-                            <img src = "images/iphone17_promax.png" alt = "Example Apple smartphone">
-                            <p><strong>Apple Trade-In</strong></p>
-                            <p>Explore Apple's trade-in program.</p>
-                            <a href = "https://www.apple.com/shop/trade-in">Visit Apple Trade-In</a>
-                        </div>
-
-                        <div class = "sample-device">
-                            <img src = "images/s26_ultra.webp" alt = "Example Samsung smartphone">
-                            <p><strong>Samsung Trade-In</strong></p>
-                            <p>Explore Samsung's trade-in program.</p>
-                            <a href = "https://www.samsung.com/us/trade-in/">Visit Samsung Trade-In</a>
+                                    <div id = "sample-devices-card" class = "device_card">
+                <details class = "sample-devices-details" open>
+                    <summary>Sample Devices — Select to Expand or Collapse</summary>
+                    <p>Open a pre-filled example to test each device recommendation without entering the details manually.</p>
+                    <div class = "sample-devices-window">
+                        <div class = "sample-device-grid">
+                            <a class = "sample-device" href = "techtrade_recommendation.html?device=iPhone%2015&purchase_date=2024-10-11&condition=Poor">
+                                <strong>iPhone 15</strong>
+                                <span>Condition: Poor</span>
+                                <span>Purchase date: October 11, 2024</span>
+                                <span>Open sample recommendation</span>
+                            </a>
+                            <a class = "sample-device" href = "techtrade_recommendation.html?device=Samsung%20Galaxy%20Watch%207&purchase_date=2025-03-25&condition=Used">
+                                <strong>Samsung Galaxy Watch 7</strong>
+                                <span>Condition: Used</span>
+                                <span>Purchase date: March 25, 2025</span>
+                                <span>Open sample recommendation</span>
+                            </a>
+                            <a class = "sample-device" href = "techtrade_recommendation.html?device=MacBook%20Pro%202021&purchase_date=2022-01-28&condition=Excellent">
+                                <strong>MacBook Pro 2021</strong>
+                                <span>Condition: Excellent</span>
+                                <span>Purchase date: January 28, 2022</span>
+                                <span>Open sample recommendation</span>
+                            </a>
+                            <a class = "sample-device" href = "techtrade_recommendation.html?device=Samsung%20Galaxy%20S9&purchase_date=2018-06-16&condition=Used">
+                                <strong>Samsung Galaxy S9</strong>
+                                <span>Condition: Used</span>
+                                <span>Purchase date: June 16, 2018</span>
+                                <span>Open sample recommendation</span>
+                            </a>
+                            <a class = "sample-device" href = "techtrade_recommendation.html?device=Google%20Pixel%2011&purchase_date=2026-09-02&condition=Defective">
+                                <strong>Google Pixel 11</strong>
+                                <span>Condition: Defective</span>
+                                <span>Purchase date: September 2, 2026</span>
+                                <span>Open sample recommendation</span>
+                            </a>
+                            <a class = "sample-device" href = "techtrade_recommendation.html?device=Samsung%20Galaxy%20Book6%20Pro&purchase_date=2025-12-07&condition=Broken">
+                                <strong>Samsung Galaxy Book6 Pro</strong>
+                                <span>Condition: Broken</span>
+                                <span>Purchase date: December 7, 2025</span>
+                                <span>Open sample recommendation</span>
+                            </a>
                         </div>
                     </div>
-                </div>
-            </details>
+                </details>
+            </div>
         </main>
     </div>
 

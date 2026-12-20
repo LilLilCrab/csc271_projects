@@ -1,0 +1,476 @@
+TECHTRADE PRODUCT WEBSITE
+FINAL PROJECT DOCUMENTATION
+Benjii Costa | CSC 271
+Repository: LilLilCrab/csc271_projects
+Project directory: product_site/
+
+============================================================
+1. OVERVIEW
+============================================================
+
+TechTrade is a front-end website prototype that helps visitors evaluate a
+technology device and consider what to do with it next. The site simulates a
+trade-in and device-recommendation experience: a visitor identifies a device,
+provides its purchase date and physical condition, and receives a suggested
+action with supporting device information and practical next steps.
+
+The project was planned from the beginning as a multi-page recommendation
+workflow rather than starting as a standalone search page. The main purpose
+was to demonstrate how a website can turn a small amount of user-provided
+information into a structured recommendation.
+Rather than connecting to a live trade-in service or calculating a real market
+offer, TechTrade uses six predefined sample devices and illustrative values.
+The recommendations are therefore educational demonstrations, not formal
+trade-in quotes, repair estimates, or guarantees of manufacturer support.
+
+The finished product is organized into three connected pages:
+
+- techtrade_text_search.html — The homepage and starting point. It introduces
+  TechTrade, presents a text-based device search, provides a link to Guided
+  Search, and includes an embedded trade-in information video. The search
+  accepts one of the six supported sample device names and sends the visitor
+  to Guided Search with that device selected.
+- techtrade_guided_search.html — The guided form. Visitors select a device,
+  enter its purchase date, and choose its physical condition. Submitting the
+  form sends the selected information to the recommendation page.
+- techtrade_recommendation.html — The results page. It displays the selected
+  device, the recommendation, and supporting information such as condition,
+  purchase date, calculated age, original MSRP, release date, estimated
+  support end, and an illustrative repair cost. It also presents reasons,
+  considerations, suggested next steps, and links to try another sample case.
+
+The six sample devices are the iPhone 15, Samsung Galaxy Watch 7, MacBook Pro
+2021, Samsung Galaxy S9, Google Pixel 11, and Samsung Galaxy Book6 Pro. Their
+sample conditions and dates are used to demonstrate different outcomes:
+Upgrade, Sell, Trade-in, and Repair.
+
+The user experience was designed as a straightforward sequence. A visitor can
+type a device name on the homepage or choose a sample device, complete the
+guided form, and review the recommendation. Visitors can also explore the
+preconfigured examples without manually entering every field. In the final
+revision, an expandable "Sample Devices" card was added to the homepage,
+Guided Search, and Recommendations page. Each card contains six clickable
+test cases and stays within the page layout.
+
+============================================================
+2. CODING & TECHNICAL DECISIONS
+============================================================
+
+Project organization
+
+The project separates its HTML, CSS, JavaScript, and supporting documentation
+into dedicated folders:
+
+- product_site/ contains the three HTML pages.
+- product_site/css/techtrade.css contains the shared stylesheet.
+- product_site/js/techtrade.js contains the shared JavaScript.
+- product_site/images/ contains the logo and device images.
+- product_site/documentation/ contains planning, design, object-model,
+  decision-tree, AI-use, and peer-review documentation.
+
+This structure makes the project easier to navigate and maintain. Instead of
+duplicating the same styles and scripts in each HTML page, all three pages
+reference the same external CSS and JavaScript files. A change to a shared
+header, form style, typography rule, or JavaScript function can therefore be
+made in one place and used throughout the site.
+
+HTML structure and page flow
+
+Each page uses a consistent header, main content area, and footer. The header
+contains the TechTrade logo and navigation links. The main content contains
+the page-specific form, information, or results. The footer provides
+navigation and contact information.
+
+The pages use HTML elements suited to their purpose, including headings,
+paragraphs, forms, labels, select controls, buttons, tables, lists, links,
+images, and an embedded video. The recommendation page uses a table to
+organize device information into factors and corresponding details. The
+guided-search page uses labels associated with its form controls so visitors
+can identify the information requested.
+
+The homepage's text search is intentionally limited to the six sample devices.
+This keeps the project predictable and allows the JavaScript recommendation
+logic to demonstrate a controlled set of cases. It is not intended to behave
+like a complete device database or a production search engine.
+
+Shared JavaScript and reusable functions
+
+The JavaScript was moved into product_site/js/techtrade.js rather than being
+maintained as separate embedded scripts on each page. The file is divided into
+sections for shared page functions, device and recommendation objects,
+Guided Search, the recommendation page, and homepage search.
+
+Several functions are reused across the site:
+
+- addFieldValidation(field) adds focus and blur event listeners to a form
+  field. It displays guidance when the field receives focus and checks for an
+  empty value when the visitor leaves it.
+- initializeSharedPage() applies tooltips to sample notes, updates the
+  copyright year, and records the number of footer navigation links.
+- calculateDeviceAge(purchaseDate, currentDate) calculates how long the
+  visitor has owned the device and returns a readable result.
+- renderList(listElementId, items) creates list items from an array and adds
+  them to the appropriate recommendation list.
+
+The page-specific initialization functions first check whether the elements
+they need exist. This allows the same JavaScript file to be referenced by all
+three HTML pages without requiring every page to contain every form or result
+element. The shared functions run on each page, while the relevant
+page-specific functions act only when their target elements are present.
+
+Object-based device and recommendation model
+
+An important technical change was moving away from a collection of
+device-specific hard-coded variables and conditional messages toward a
+reusable Device constructor. The Device constructor stores common properties
+for each device:
+
+- name
+- msrp
+- release
+- support
+- repair
+- recommendation
+
+Each Device object also has methods:
+
+- getRecommendationAction(condition) determines the recommendation action
+  based on the device and its condition.
+- getRecommendationSteps(action) returns the next-step guidance associated
+  with the recommendation action.
+
+The deviceCatalog object stores six Device instances under their device names.
+The recommendationGuidance object separately stores shared considerations
+and next-step arrays for Trade-in, Repair, Upgrade, and Sell outcomes.
+
+This design reduces repeated code and keeps device information organized.
+The same display and recommendation functions can work with different
+Device objects rather than requiring a completely separate block of code for
+every sample device. The catalog also gives the homepage a consistent list
+of supported device names to use when validating text-search input.
+
+Decision logic and data flow
+
+The homepage checks the entered device name against the names in
+deviceCatalog. If the name is supported, JavaScript sends the visitor to
+Guided Search. If it is not supported, the page displays an error message.
+
+Guided Search reads the selected device from the URL query string and
+preselects the matching dropdown option. When the visitor submits the form,
+the script collects the device, purchase date, and condition. It then builds
+a URL for the recommendation page and encodes the values with
+encodeURIComponent() so spaces and other characters can be passed safely.
+
+The recommendation page reads those values with URLSearchParams, retrieves
+the matching Device object from deviceCatalog, calls its recommendation
+method, and fills the result fields. It also uses renderList() to populate
+the considerations and next-step lists. If an unsupported device name is
+passed in the URL, the current script falls back to the iPhone 15 sample.
+
+The recommendation logic includes special cases for the defective Google
+Pixel 11 warranty scenario, the broken Samsung Galaxy Book6 Pro repair
+scenario, and the older Samsung Galaxy S9 or poorly conditioned iPhone 15
+upgrade scenario. Other cases use the recommendation stored with the Device
+object.
+
+CSS and responsive layout
+
+The shared stylesheet establishes the site's green color palette, typography,
+header and footer appearance, form controls, buttons, tables, result panels,
+and device cards. It uses shared selectors and classes to keep the three
+pages visually consistent.
+
+Flexbox is used to align the header content. The form areas use a vertical
+flex layout to keep their controls organized. The stylesheet also uses
+responsive media queries to adjust the header, images, video, and content for
+smaller screens. Width limits, max-width rules, and box-sizing help prevent
+elements from extending beyond the viewport.
+
+The homepage includes an animated tagline that rotates through the words
+Trade, Sell, Repair, and Upgrade. CSS keyframes and staggered animation
+delays create the effect without requiring additional JavaScript.
+
+The final typography revision increased the main content text size to 1.2rem,
+adjusted heading sizes and line spacing, and retained a smaller size for
+secondary notes. The goal was to improve the readability of dark text on the
+green backgrounds while keeping a consistent appearance across the homepage,
+Guided Search, and recommendation content.
+
+The final Sample Devices cards use a contained, scrollable window and a
+responsive CSS grid. On wider screens, the grid can display multiple cards
+per row; on smaller screens, it switches to a single column. The expandable
+section uses the native HTML details and summary elements, allowing visitors
+to open and close the sample list without a custom JavaScript toggle.
+
+============================================================
+3. COURSE CONCEPTS INTEGRATION
+============================================================
+
+HTML and semantic structure
+
+The project applies HTML concepts through multiple connected pages, common
+page structure, headings, paragraphs, forms, labels, buttons, tables, lists,
+links, images, and embedded media. The three-page design demonstrates how
+separate HTML documents can represent different stages of one user workflow.
+
+Forms collect user input through a text field, dropdown menus, and a date
+input. Labels identify the guided-search controls, and required attributes
+help prevent incomplete form submissions. The recommendation table organizes
+related information into rows and columns, while ordered and unordered lists
+present considerations and suggested next steps.
+
+CSS styling and layout
+
+The shared stylesheet applies selectors, classes, IDs, typography, colors,
+spacing, borders, backgrounds, and interactive states. Flexbox organizes the
+header and form controls. CSS Grid organizes the sample-device cards. Media
+queries adjust the layout for smaller screens, while max-width and
+box-sizing rules help control overflow.
+
+The animated homepage tagline demonstrates CSS animation through keyframes,
+visibility, transforms, clipping, and staggered animation delays. The final
+Sample Devices card demonstrates how CSS can style a native expandable
+element and make its contents scrollable without placing a separate window
+outside the page.
+
+JavaScript functions, objects, arrays, and decision logic
+
+The project applies JavaScript functions to divide responsibilities into
+reusable tasks. Examples include form validation, calculating device age,
+initializing shared page features, rendering lists, and displaying
+recommendations.
+
+The Device constructor demonstrates constructor notation and object
+instantiation. Each sample device is represented by an object with shared
+properties and methods. Object literal notation is used for
+recommendationGuidance, which groups shared arrays of considerations and
+next steps. The deviceCatalog object provides named access to the six Device
+instances.
+
+Arrays store recommendation considerations and next steps. Loops iterate
+through sample notes, select options, and list content. The homepage uses
+Object.keys() and map() to build a comparable list of supported device names.
+Conditional statements determine whether an entered device is supported and
+which recommendation should be displayed.
+
+DOM manipulation and events
+
+The script uses document methods such as getElementById(),
+querySelectorAll(), getElementsByTagName(), createElement(), and
+appendChild() to work with page elements. Event listeners respond to form
+submission and field focus and blur events. The script updates text and
+creates list items dynamically, allowing the recommendation page to display
+content based on the visitor's selections.
+
+The project also uses URLSearchParams to read values from the query string
+and encodeURIComponent() to prepare user selections for navigation between
+pages. This connects the three HTML pages without requiring a backend
+database.
+
+Accessibility and usability
+
+The project includes descriptive image alt text, labels for guided-search
+form controls, required form fields, and aria-live regions for important
+error messages. The shared JavaScript adds focus and blur feedback so users
+receive guidance while completing fields. The final sample-device links have
+a visible keyboard-focus treatment through :focus-visible, and the native
+details/summary control provides an expandable interface that can be operated
+without a custom click handler.
+
+Usability was also considered through consistent navigation, predictable
+forms, clear result sections, readable text, and a contained sample-device
+area. The responsive layout is intended to support smaller screens as well
+as desktop viewing.
+
+These features are meaningful accessibility steps, but they do not establish
+that the site meets every accessibility standard. A more complete review
+would include keyboard testing across all controls, screen-reader testing,
+contrast measurements, and a systematic review of labels and focus states.
+
+============================================================
+4. CHALLENGES & PROBLEM-SOLVING
+============================================================
+
+Moving from a static concept to an interactive workflow
+
+One of the central challenges was connecting separate pages into a coherent
+experience. Because the project was planned as a multi-page workflow from the beginning,
+the challenge was implementing reliable communication between the homepage,
+guided form, and results page. The solution was to pass the selected device
+and form values through URL query parameters. This allowed the pages to share
+information without a server-side application.
+
+Organizing and simplifying the JavaScript
+
+The original recommendation logic relied more heavily on hard-coded
+variables and conditional messages. As the number of device examples grew,
+that approach became harder to read and maintain. The solution was to create
+a Device constructor, store the sample instances in deviceCatalog, and group
+shared recommendation guidance in recommendationGuidance. Reusable methods
+and functions now handle the common operations. This made the code more
+modular and reduced the need to repeat the same structure for every device.
+
+Handling form input and unsupported devices
+
+The homepage only supports a defined list of sample devices, so an important
+challenge was giving users clear feedback when they entered a name that was
+not supported. The script checks the normalized input against the device
+catalog and displays an error message when no match is found. The guided form
+also uses required controls and a special condition check for the Google
+Pixel 11 demonstration case. The recommendation page includes a fallback
+when an unsupported device is supplied in the URL.
+
+Responsive layout, alignment, and mobile behavior
+
+One of the most persistent challenges was getting the CSS layout to behave
+consistently across page sections and screen sizes. Header alignment,
+element sizing, image presentation, and the embedded video all required
+attention. Earlier peer feedback also identified a distorted logo and
+horizontal scrolling caused by the video on mobile screens.
+
+I addressed these problems by refining the shared stylesheet rather than
+adding unrelated fixes to individual pages. Flexbox helps align and wrap
+header content, images are constrained to the available width, the embedded
+video uses a responsive aspect ratio, and media queries adjust the layout
+for narrower screens. Global box-sizing and max-width rules help prevent
+elements from extending beyond the viewport. This process reinforced the
+importance of testing the complete page layout at different viewport sizes
+instead of assuming that a design that looks correct on a desktop will work
+everywhere.
+
+Readability and sample-device navigation
+
+The TechTrade peer-review feedback identified typography, contrast, and
+mobile usability as areas to improve. In the later review process, the
+presentation also did not leave enough time for some reviewers to explore
+the actual website. My own review identified two practical improvements:
+make the sample devices easier to explore and increase text readability on
+green backgrounds.
+
+The later peer-review document in the repository relates to a different
+project, so it was not used as evidence in this TechTrade reflection. The
+improvements described here are based on the TechTrade feedback and my own
+review of the product.
+
+The final implementation added expandable Sample Devices cards to all three
+pages. Each card presents six clickable examples, with the relevant sample
+values included in the link when needed. The CSS keeps the sample list inside
+a bounded, scrollable window and changes the grid to one column on narrow
+screens. Typography and line spacing were also increased through the shared
+stylesheet.
+
+Lessons learned
+
+These changes reinforced the value of building incrementally, testing the
+connections between pages, and keeping shared behavior in reusable
+functions. They also showed that a feature can work technically but still
+need improvements to make it easier for visitors to discover and use.
+Feedback is most useful when it is translated into specific changes that can
+be implemented and reviewed.
+
+============================================================
+5. STRENGTHS & IMPROVEMENTS
+============================================================
+
+Project strengths
+
+A major strength of TechTrade is its complete, understandable user flow.
+Visitors can start with a device search, provide more detailed information,
+and receive a recommendation with supporting context. The three pages have
+distinct responsibilities but share a consistent visual design and common
+JavaScript behavior.
+
+The object-based JavaScript structure is another strength. The Device
+constructor and deviceCatalog make the sample data easier to organize and
+extend. Separating shared recommendation guidance from device-specific
+information avoids unnecessary duplication and makes the recommendation
+logic easier to follow.
+
+The site also provides more than a single static result. It calculates device
+age, displays several pieces of device information, explains the
+recommendation, and generates considerations and next steps. The final
+expandable Sample Devices cards make the demonstration easier to explore and
+give visitors a direct way to test all six supported examples.
+
+Testing was another important part of bringing these strengths together. I
+manually tested the forms, page navigation, and sample cases; checked the
+site at multiple screen sizes and devices; and used HTML and CSS validation
+tools alongside functional testing. This helped me identify and address
+problems that would not necessarily be obvious from reviewing the source
+code alone.
+
+The visual identity is also consistent. The shared green palette, logo,
+rounded content areas, common navigation, and animated homepage tagline help
+give the pages a recognizable appearance. Responsive CSS and the final
+typography improvements further support the site's usability.
+
+Peer feedback from the TechTrade review was generally positive about the
+site's purpose, organization, and overall design. Reviewers identified the
+site's flow, detailed device information, interactive images, and final
+recommendation as strengths. They also described the green color scheme
+positively and suggested improvements to clarity, typography, accessibility,
+and mobile layout.
+
+Areas for improvement
+
+TechTrade is still a front-end demonstration built around six hard-coded
+sample devices. It does not search a live device database, retrieve current
+trade-in values, verify manufacturer support information in real time, or
+calculate a binding repair quote. A future version could connect to a
+backend and live device database or external service, allowing it to expand
+the catalog and provide current trade-in valuations.
+
+The homepage search currently requires a supported device name rather than
+offering autocomplete, spelling suggestions, or a broader device lookup.
+A future improvement would be to support partial matches and guide visitors
+toward valid device names. This would make the search more forgiving and
+reduce the need for visitors to know the exact sample-device wording.
+
+Accessibility could be evaluated more thoroughly. Although the site includes
+labels, alt text, live error regions, and keyboard-focus styling for the
+sample-device cards, the entire site should be tested with a keyboard and
+screen reader. Text and background combinations should be checked with a
+contrast analyzer, and focus indicators should be reviewed consistently
+across all interactive elements. The homepage search field could also
+benefit from a visible label rather than relying on placeholder text alone.
+
+The site would also benefit from continued testing at different screen
+sizes and browsers. I tested the current version at multiple screen sizes
+and devices, manually exercised its forms and sample cases, and used
+HTML/CSS validation tools. A more formal and repeatable test plan would
+help identify remaining edge cases. Accessibility testing should also be
+expanded to include systematic keyboard and screen-reader checks and
+measured color-contrast verification. The sample-device data and
+recommendation assumptions should be reviewed periodically, especially if
+the prototype is expanded beyond a classroom demonstration.
+
+If I had another month to develop the project, I would prioritize
+connecting TechTrade to a backend and live device database so that it could
+use current device information and trade-in valuations instead of relying
+only on hard-coded examples. I would also improve the search with
+autocomplete and more flexible matching, expand the recommendation criteria
+and decision logic, and conduct more comprehensive accessibility testing.
+These improvements would move the prototype closer to a practical service
+while building on the page structure and reusable JavaScript already in
+place.
+
+Finally, the presentation could be improved by allocating more time to a
+live walkthrough of the actual product. This would let reviewers interact
+with the search, guided form, sample cases, and recommendation results rather
+than relying primarily on the overview.
+
+Conclusion
+
+TechTrade developed from a basic device-search idea into a multi-page,
+interactive front-end prototype. The project brought together HTML page
+structure, shared CSS, responsive layout, JavaScript functions, objects,
+arrays, loops, conditional logic, event handling, DOM manipulation, and
+navigation through query parameters. Its most important development lesson
+was that a successful website depends on more than making individual
+features work: the structure, code organization, accessibility, readability,
+and overall user experience must work together.
+
+The final version provides a clear demonstration of the concepts practiced
+throughout the course while leaving realistic opportunities for future
+development, including live device data, expanded search capabilities,
+stronger accessibility testing, and broader user testing.
